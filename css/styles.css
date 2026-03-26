@@ -1,0 +1,202 @@
+/* ============================================================
+   styles.css — Estilos de la calculadora de horas extras
+   Paleta: profesional, neutro, accesible
+   ============================================================ */
+
+/* ── Variables globales ─────────────────────────────────── */
+:root {
+  --color-fondo:        #f0f2f5;
+  --color-tarjeta:      #ffffff;
+  --color-primario:     #2563eb;   /* azul corporativo */
+  --color-primario-hover: #1d4ed8;
+  --color-extra:        #16a34a;   /* verde para horas extras */
+  --color-total:        #1e3a5f;   /* azul oscuro para total */
+  --color-error-fondo:  #fef2f2;
+  --color-error-borde:  #fca5a5;
+  --color-error-texto:  #b91c1c;
+  --color-texto:        #1f2937;
+  --color-texto-suave:  #6b7280;
+  --radio-borde:        10px;
+  --sombra:             0 4px 16px rgba(0, 0, 0, 0.08);
+  --fuente:             'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Reset mínimo ───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Layout base ─────────────────────────────────────────── */
+body {
+  font-family: var(--fuente);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* ── Tarjeta principal ───────────────────────────────────── */
+.tarjeta {
+  background: var(--color-tarjeta);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 520px;
+}
+
+/* ── Encabezado ──────────────────────────────────────────── */
+.encabezado {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.encabezado h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.encabezado p {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+/* ── Grupos de campo ─────────────────────────────────────── */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+}
+
+.campo label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-texto);
+}
+
+.campo input {
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: var(--fuente);
+  color: var(--color-texto);
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.campo input:focus {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ── Botón de calcular ───────────────────────────────────── */
+.btn-calcular {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: var(--color-primario);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  margin-top: 0.5rem;
+}
+
+.btn-calcular:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.btn-calcular:active {
+  transform: scale(0.98);
+}
+
+/* ── Panel de errores ────────────────────────────────────── */
+.panel-errores {
+  background-color: var(--color-error-fondo);
+  border: 1px solid var(--color-error-borde);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  margin-top: 1.2rem;
+  color: var(--color-error-texto);
+  font-size: 0.875rem;
+}
+
+.panel-errores ul {
+  padding-left: 1.2rem;
+}
+
+.panel-errores li {
+  margin-bottom: 0.25rem;
+}
+
+/* ── Panel de resultados ─────────────────────────────────── */
+#resultado {
+  margin-top: 1.8rem;
+}
+
+#resultado h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--color-primario);
+  text-align: center;
+}
+
+/* ── Tabla de resultados ─────────────────────────────────── */
+.tabla-resultado {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabla-resultado td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.tabla-resultado td:first-child {
+  color: var(--color-texto-suave);
+  width: 60%;
+}
+
+.tabla-resultado td:last-child {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Fila del total destacada */
+.tabla-resultado .fila-total td {
+  background-color: #eff6ff;
+  color: var(--color-total);
+  font-weight: 700;
+  font-size: 1rem;
+  border-top: 2px solid var(--color-primario);
+  border-bottom: none;
+}
+
+/* ── Utilidad: ocultar elementos ─────────────────────────── */
+.oculto {
+  display: none !important;
+}
+
+/* ── Responsivo (pantallas pequeñas) ─────────────────────── */
+@media (max-width: 480px) {
+  .tarjeta {
+    padding: 1.5rem 1rem;
+  }
+
+  .encabezado h1 {
+    font-size: 1.3rem;
+  }
+}

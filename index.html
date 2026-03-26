@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Horas Extras</title>
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════════════
+       Tarjeta principal de la aplicación
+       ════════════════════════════════════════════════════ -->
+  <main class="tarjeta">
+
+    <!-- Encabezado -->
+    <header class="encabezado">
+      <h1>Calculadora de Horas Extras</h1>
+      <p>Hasta 44 h → tarifa normal &nbsp;|&nbsp; +44 h → tarifa ×1.5</p>
+    </header>
+
+    <!-- ── Formulario de entrada ─────────────────────── -->
+    <form id="formulario" novalidate>
+
+      <!-- Campo: nombre del empleado -->
+      <div class="campo">
+        <label for="nombre">Nombre del empleado</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          placeholder="Ej. María González"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Campo: horas trabajadas en la semana -->
+      <div class="campo">
+        <label for="horas">Horas trabajadas (semana)</label>
+        <input
+          type="number"
+          id="horas"
+          name="horas"
+          placeholder="Ej. 50"
+          min="0"
+          max="168"
+          step="0.5"
+        />
+      </div>
+
+      <!-- Campo: pago por hora (tarifa base) -->
+      <div class="campo">
+        <label for="pagoPorHora">Pago por hora ($)</label>
+        <input
+          type="number"
+          id="pagoPorHora"
+          name="pagoPorHora"
+          placeholder="Ej. 15.00"
+          min="0.01"
+          step="0.01"
+        />
+      </div>
+
+      <!-- Botón de acción -->
+      <button type="submit" class="btn-calcular">Calcular</button>
+    </form>
+
+    <!-- ── Panel de errores de validación (oculto por defecto) ── -->
+    <ul id="errores" class="panel-errores oculto" role="alert" aria-live="polite"></ul>
+
+    <!-- ── Panel de resultados (oculto por defecto) ──────────── -->
+    <section id="resultado" class="oculto" aria-live="polite"></section>
+
+  </main>
+
+  <!-- ── Módulos JavaScript (orden importa: validator → calculator → ui) ── -->
+  <script src="js/validator.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/ui.js"></script>
+
+</body>
+</html>
